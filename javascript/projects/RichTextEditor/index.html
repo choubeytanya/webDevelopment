@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="toolbar">
+        <div class="upperBar">
+          <input
+            type="text"
+            placeholder="File name"
+            id="fileName"
+            value="File Name"
+          />
+          <select onclick="HandleFile(this.value)">
+            <option value="" selected hidden>file</option>
+            <option value="newFile">New File</option>
+            <option value="pdf">Save as PDF</option>
+            <option value="text">Save as Text</option>
+          </select>
+          <select
+            onclick="
+              formatContent('formatBlock', this.value);
+              this.selectedIndex = 0;
+            "
+          >
+            <option value="" selected hidden>format</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="h4">Heading 4</option>
+            <option value="h5">Heading 5</option>
+            <option value="h6">Heading 6</option>
+            <option value="p">Paragraph</option>
+          </select>
+          <select onclick="formatContent('fontSize', this.value)">
+            <option value="" selected hidden>Font size</option>
+            <option value="1">Extra small</option>
+            <option value="2">small</option>
+            <option value="3">Regular</option>
+            <option value="4">Medium</option>
+            <option value="5">Large</option>
+            <option value="6">Extra large</option>
+            <option value="7">big</option>
+          </select>
+          <div class="colorBox">
+            <label for="color">color</label>
+            <input
+              type="color"
+              id="color"
+              value="#000000"
+              oninput="
+                (formatContent('foreColor', this.value), (this.value = '#111'))
+              "
+            />
+          </div>
+          <div class="colorBox">
+            <label for="backgroundColor">background</label>
+            <input
+              type="color"
+              name="backgroundColor"
+              id="backgroundColor"
+              value="#000000"
+              oninput="
+                (formatContent('hiliteColor', this.value),
+                  (this.value = '#111'))
+              "
+            />
+          </div>
+        </div>
+        <div class="lowerBar">
+          <button class="iconBtn" onclick="formatContent('undo')">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('redo')">
+            <i class="fa-solid fa-arrow-rotate-right"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('bold')">
+            <i class="fa-solid fa-bold"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('underline')">
+            <i class="fa-solid fa-underline"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('italic')">
+            <i class="fa-solid fa-italic"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('strikeThrough')">
+            <i class="fa-solid fa-strikethrough"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('justifyLeft')">
+            <i class="fa-solid fa-align-left"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('justifyCenter')">
+            <i class="fa-solid fa-align-center"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('justifyRight')">
+            <i class="fa-solid fa-align-right"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('justifyFull')">
+            <i class="fa-solid fa-align-justify"></i>
+          </button>
+
+          <button class="iconBtn" onclick="formatContent('insertOrderedList')">
+            <i class="fa-solid fa-list-ol"></i>
+          </button>
+
+          <button
+            class="iconBtn"
+            onclick="formatContent('insertUnorderedList')"
+          >
+            <i class="fa-solid fa-list-ul"></i>
+          </button>
+
+          <button class="iconBtn" onclick="handleAddUrl()">
+            <i class="fa-solid fa-link"></i>
+          </button>
+          <button class="iconBtn">
+            <i
+              class="fa-solid fa-link-slash"
+              onclick="formatContent('unlink')"
+            ></i>
+          </button>
+
+          <button class="iconBtn" data-active="false" id="toggleCode">
+            <i class="fa-solid fa-code"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="contentBox" contenteditable="true"></div>
+    </div>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+      integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
