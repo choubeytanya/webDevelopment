@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- for click event and way to use event handler -->
+    <button id="btn1" onclick="handleClick()">first button</button>
+    <button id="btn2">second button</button>
+    <button id="btn3">third button</button>
+
+    <form action="">
+        <!-- for change event (Tracks input value changes when focus is lost) -->
+        <div>
+            <input type="text" name="" id="input1">
+        </div>
+        
+        <!-- for keyup event (Tracks key presses) -->
+         <div>
+            <input type="text" name="" id="input2">
+         </div>
+    </form>
+
+    <!-- for submit event (Handles form submission)-->
+     <form action="" id="form">
+        <input type="text" name="" id="name">
+        <button type="submit">submit</button>
+     </form>
+
+    <!-- mouseup and mousedown event (Tracks mouse press and release) -->
+     <div id="mousepress"></div>
+    <!-- mouseover and mouseout event (Tracks mouse hover) -->
+     <div id="mousedrag"></div>
+    <!-- mousemove event (Tracks mouse movement)-->
+    <div id="mousemove"></div>
+    <!-- context menu event (Handles right click) -->
+     <div style="position: relative;">
+         <div id="contextmenu"></div>
+         <ul id="list">
+            <li>1st item</li>
+            <li>2nd item</li>
+            <li>3rd item</li>
+            <li>4th item</li>
+         </ul>
+     </div>
+    <script src="./eventListnerType.js"></script>
+</body>
+</html>
