@@ -1,0 +1,62 @@
+.songContainer {
+    width:80%;
+    margin: 12px 0;
+    padding:16px;
+    border:2px solid black;
+    border-radius: 8px;
+    background-color: #262629;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    color:white;
+}
+.songDetail {
+    display:flex;
+    align-items: center;
+gap:10px;
+}
+.detailBox {
+    display:flex;
+    align-items: center;
+    gap:16px;
+}
+.songImage {
+    height:100px;
+}
+.songName {
+    font-size: 24px;
+}
+
+.visitSong {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    width:40px;
+    height:40px;
+    border:1px solid white;
+    border-radius: 8px;
+    text-decoration: none;
+    padding: 8px;
+    color:white;
+}
+@media (max-width: 545px) {
+ .detailBox {
+    flex-direction: column;
+    gap:10px;
+    align-items: flex-start;
+  }
+
+  .songImage {
+    height:60px;
+  }
+  .songName {
+    font-size: 16px;
+  }
+  .artistName {
+    font-size: 10px;
+  }
+
+  .songContainer {
+    padding: 8px;
+  }
+}
