@@ -1,0 +1,30 @@
+.counterContainer {
+border:1px solid black;
+padding:20px;
+border-radius:24px;
+width:500px;
+margin:0 auto;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
+.counterTitle {
+    text-align: center;
+}
+
+.counterBox {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 5px;
+}
+
+.counterText {
+    margin:0;
+}
+.counterInput {
+    width:200px;
+    height:150px;
+}

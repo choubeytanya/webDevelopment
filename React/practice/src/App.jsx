@@ -4,6 +4,8 @@ import EventHandle from "./Components/EventHandle"
 import LearnComponent from "./Components/LearnComponent"
 import Props from "./Components/Props"
 import RenderMap from "./Components/RenderMap"
+import CharacterCounter from "./Components/State/CharacterCounter"
+import ClassState from "./Components/State/ClassState"
 
 function App() {
   function handleClick() {
@@ -22,6 +24,12 @@ function App() {
     <EventHandle onClick={handleClick}/>
     {/* use map to render element in React */}
     <RenderMap/>
+
+    {/* use State in React */}
+    <ClassState/>
+
+    {/* character counter  */}/
+    <CharacterCounter/>
     </>
   )
 }
